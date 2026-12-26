@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="CSoD — 基于 BootVid 内核绘制接口的彩色蓝屏实验">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDFBFF"/>
+      <stop offset="52%" stop-color="#F8F2FF"/>
+      <stop offset="100%" stop-color="#F0F9FF"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="17%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#A855F7" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="84%" cy="68%" r="46%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.14"/>
+      <stop offset="65%" stop-color="#3B82F6" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="spectrum" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0"/>
+      <stop offset="14%" stop-color="#DC2626" stop-opacity="0.9"/>
+      <stop offset="32%" stop-color="#D97706" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#059669" stop-opacity="0.9"/>
+      <stop offset="68%" stop-color="#0891B2" stop-opacity="0.9"/>
+      <stop offset="86%" stop-color="#7C3AED" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#DB2777" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wordmark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E1033"/>
+      <stop offset="55%" stop-color="#701A75"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+    <linearGradient id="crt-border" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DB2777"/>
+      <stop offset="50%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#D8B4FE" fill-opacity="0.5"/>
+    </pattern>
+    <clipPath id="frame-clip">
+      <rect x="0.5" y="0.5" width="1199" height="319" rx="18"/>
+    </clipPath>
+    <clipPath id="screen-clip">
+      <rect x="-42" y="-32" width="84" height="58" rx="6"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame-clip)">
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <rect width="1200" height="320" fill="url(#grid)"/>
+    <rect width="1200" height="320" fill="url(#glow1)"/>
+    <rect width="1200" height="320" fill="url(#glow2)"/>
+
+    <!-- Right-side BootVid & IOCTL Panel -->
+    <rect x="884" y="48" width="288" height="224" rx="12" fill="#FFFFFF" fill-opacity="0.9" stroke="#E9D5FF" stroke-width="1"/>
+    <g font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="11.5">
+      <text x="898" y="74" fill="#BE185D" font-weight="600">// CSoD/CSoD.c · BootVid</text>
+      <text x="898" y="98" fill="#64748B">Link:<tspan x="946" fill="#0F172A">\\.\CSoD (Exclusive)</tspan></text>
+      <text x="898" y="118" fill="#64748B">IOCTL:<tspan x="946" fill="#B45309" font-weight="600">CTL_DO_CSoD (0x1C05)</tspan></text>
+      <line x1="898" y1="134" x2="1158" y2="134" stroke="#F3E8FF" stroke-width="1"/>
+      <text x="898" y="156" fill="#0E7490">InbvAcquireDisplayOwnership()</text>
+      <text x="898" y="178" fill="#6D28D9">InbvSolidColorFill(0..639,399)</text>
+      <text x="898" y="200" fill="#047857">InbvSetTextColor(BV_COLOR_*)</text>
+      <text x="898" y="222" fill="#1E293B">InbvDisplayString(Data.Text)</text>
+      <text x="898" y="244" fill="#64748B">Palette: 0..15 + 255 COLORFUL</text>
+      <rect x="898" y="254" width="24" height="6" rx="1.5" fill="#EF4444"/>
+      <rect x="926" y="254" width="24" height="6" rx="1.5" fill="#F59E0B"/>
+      <rect x="954" y="254" width="24" height="6" rx="1.5" fill="#10B981"/>
+      <rect x="982" y="254" width="24" height="6" rx="1.5" fill="#06B6D4"/>
+      <rect x="1010" y="254" width="24" height="6" rx="1.5" fill="#3B82F6"/>
+      <rect x="1038" y="254" width="24" height="6" rx="1.5" fill="#8B5CF6"/>
+      <rect x="1066" y="254" width="24" height="6" rx="1.5" fill="#EC4899"/>
+      <rect x="1094" y="254" width="24" height="6" rx="1.5" fill="#1E293B"/>
+    </g>
+    <line x1="868" y1="48" x2="868" y2="272" stroke="#E9D5FF" stroke-width="1"/>
+
+    <!-- Top & bottom chromatic spectrum hairlines -->
+    <rect x="0" y="0" width="1200" height="2.5" fill="url(#spectrum)"/>
+    <rect x="0" y="317.5" width="1200" height="2.5" fill="url(#spectrum)" opacity="0.5"/>
+
+    <!-- Bespoke Emblem: 640x400 Chromatic VGA Monitor + Stop Face -->
+    <g transform="translate(130, 160)">
+      <circle cx="0" cy="0" r="64" fill="#FFFFFF" fill-opacity="0.92" stroke="#E9D5FF" stroke-width="1.2"/>
+
+      <rect x="-48" y="-38" width="96" height="70" rx="10" fill="#1E1B2E" stroke="url(#crt-border)" stroke-width="2.4"/>
+
+      <g clip-path="url(#screen-clip)">
+        <rect x="-42" y="-32" width="14" height="58" fill="#EF4444" fill-opacity="0.92"/>
+        <rect x="-28" y="-32" width="14" height="58" fill="#F59E0B" fill-opacity="0.92"/>
+        <rect x="-14" y="-32" width="14" height="58" fill="#10B981" fill-opacity="0.92"/>
+        <rect x="0" y="-32" width="14" height="58" fill="#06B6D4" fill-opacity="0.92"/>
+        <rect x="14" y="-32" width="14" height="58" fill="#3B82F6" fill-opacity="0.92"/>
+        <rect x="28" y="-32" width="14" height="58" fill="#A855F7" fill-opacity="0.92"/>
+        <rect x="-42" y="-32" width="84" height="58" fill="#0F172A" fill-opacity="0.34"/>
+      </g>
+
+      <circle cx="-13" cy="-10" r="3.2" fill="#FFFFFF"/>
+      <circle cx="-13" cy="6" r="3.2" fill="#FFFFFF"/>
+      <path d="M 10 -15 C 0 -8 0 4 10 11" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+
+      <line x1="0" y1="32" x2="0" y2="44" stroke="#64748B" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="-22" y1="45" x2="22" y2="45" stroke="url(#crt-border)" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Main Typography -->
+    <g transform="translate(232, 8)">
+      <text x="0" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="#BE185D">WINDOWS BOOTVID · KERNEL DRIVER</text>
+      <text x="0" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="58" font-weight="800" letter-spacing="1.2" fill="url(#wordmark)">CSoD</text>
+      <text x="0" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16.5" font-weight="400" fill="#475569">基于 BootVid 内核绘制接口的彩色蓝屏实验</text>
+
+      <!-- Capability pills -->
+      <g transform="translate(0, 224)" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">
+        <rect x="0" y="0" width="146" height="28" rx="6" fill="#FCE7F3" stroke="#F9A8D4"/>
+        <text x="73" y="14" text-anchor="middle" dominant-baseline="central" fill="#9D174D">BootVid / Inbv</text>
+
+        <rect x="158" y="0" width="162" height="28" rx="6" fill="#CFFAFE" stroke="#67E8F9"/>
+        <text x="239" y="14" text-anchor="middle" dominant-baseline="central" fill="#155E75">640x400 16-Color</text>
+
+        <rect x="332" y="0" width="130" height="28" rx="6" fill="#FEF3C7" stroke="#FCD34D"/>
+        <text x="397" y="14" text-anchor="middle" dominant-baseline="central" fill="#92400E">IOCTL 0x1C05</text>
+      </g>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="18" fill="none" stroke="#E9D5FF" stroke-width="1.2"/>
+</svg>
